@@ -4,6 +4,7 @@ import React from 'react';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 
 import LibraryItemComponent from '../components/library-item/library-item.jsx';
+import storage from '../lib/storage';
 
 const messages = defineMessages({
     incompatible: {
@@ -134,11 +135,14 @@ class LibraryItem extends React.PureComponent {
         }
         return iconMd5Prop;
     }
-    render () {
+    getIconURL () {
         const iconMd5 = this.curIconMd5();
-        const iconURL = iconMd5 ?
-            `https://cdn.assets.scratch.mit.edu/internalapi/asset/${iconMd5}/get/` :
-            this.props.iconRawURL;
+        if (!iconMd5) return this.props.iconRawURL;
+        const builtinAsset = storage.get(iconMd5.split('.')[0]);
+        if (builtinAsset) return builtinAsset.encodeDataURI();
+        return `https://cdn.assets.scratch.mit.edu/internalapi/asset/${iconMd5}/get/`;
+    }
+    render () {
         return (
             <LibraryItemComponent
                 intl={this.props.intl}
@@ -149,7 +153,7 @@ class LibraryItem extends React.PureComponent {
                 extensionId={this.props.extensionId}
                 featured={this.props.featured}
                 hidden={this.props.hidden}
-                iconURL={iconURL}
+                iconURL={this.getIconURL()}
                 icons={this.props.icons}
                 id={this.props.id}
                 insetIconURL={this.props.insetIconURL}

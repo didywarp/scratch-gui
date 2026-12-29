@@ -3327,6 +3327,25 @@
         "blocks": {}
     },
     {
+        "name": "Didy",
+        "tags": [],
+        "isStage": false,
+        "variables": {},
+        "costumes": [
+            {
+                "assetId": "3be62e56a3c12542ff4e73f0ec5e097d",
+                "name": "didy",
+                "bitmapResolution": 1,
+                "md5ext": "3be62e56a3c12542ff4e73f0ec5e097d.svg",
+                "dataFormat": "svg",
+                "rotationCenterX": 35.61242,
+                "rotationCenterY": 38.465895
+            }
+        ],
+        "sounds": [],
+        "blocks": {}
+    },
+    {
         "name": "Dinosaur1",
         "tags": [
             "animals",
